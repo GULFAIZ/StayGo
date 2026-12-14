@@ -59,6 +59,18 @@ public class HotelController {
         hotelService.deleteHotel(id);
         return "Hotel deleted successfully!";
     }
+    @GetMapping("/hotels/search")
+    public Page<Hotel> searchHotels(
+            @RequestParam(required = false) String location,
+            @RequestParam(required = false) Double minPrice,
+            @RequestParam(required = false) Double maxPrice,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "asc") String direction) {
+
+        return hotelService.searchHotels(location, minPrice, maxPrice, page, size, sortBy, direction);
+    }
     @GetMapping("/hotels/{id}")
     public Hotel getHotelById(@PathVariable Long id) {
         return hotelService.getHotelById(id);
